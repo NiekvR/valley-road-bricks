@@ -8,6 +8,7 @@ import {map} from "rxjs";
 import {CustomDatepickerComponent } from "../../shared/custom-datepicker/custom-datepicker.component";
 import {Rental} from "../../models/rental.model";
 import {RentalsService} from "../../services/rentals.service";
+import {RevenueChartComponent} from "./revenue-chart/revenue-chart.component";
 
 @Component({
     selector: 'app-overview',
@@ -16,7 +17,8 @@ import {RentalsService} from "../../services/rentals.service";
         CommonModule,
         FormsModule,
         RouterLink,
-        CustomDatepickerComponent
+        CustomDatepickerComponent,
+        RevenueChartComponent
     ],
     templateUrl: './overview.component.html',
     styleUrls: ['./overview.component.scss']
@@ -28,6 +30,7 @@ export class OverviewComponent implements OnInit {
 
     products: Product[] = [];
     rentals: Rental[] = [];
+    activeRentals: Rental[] = [];
 
     filteredProducts: Product[] = [];
 
@@ -146,10 +149,15 @@ export class OverviewComponent implements OnInit {
 
     loadRentals(): void {
 
-        this.rentalsService.getActiveRentals().subscribe({
+        this.rentalsService.getRentals().subscribe({
             next: data => {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
 
                 this.rentals = data as Rental[];
+                this.activeRentals = this.rentals.filter(rental =>
+                    new Date(rental.endDate) >= today
+                );
 
             },
 

@@ -1,0 +1,191 @@
+<app-header></app-header>
+
+<section class="gift-hero">
+
+  <div class="hero-content">
+
+    <span class="eyebrow">
+      KADOBON
+    </span>
+
+    <h1>
+      KADOBON
+    </h1>
+
+    <p class="hero-description">
+      Verras iemand met een cadeaubon van Valley Road Bricks. Kies zelf het bedrag — ieder bedrag is mogelijk. Persoonlijk geregeld en eenvoudig op te halen.
+    </p>
+
+  </div>
+
+
+  <div class="hero-image">
+
+    <img
+        src="assets/img/LEGO-Kadobon-hero.png"
+        alt="Valley Road Bricks kadobon"
+    />
+
+    <span class="hero-heart">
+      ♡
+    </span>
+
+  </div>
+
+</section>
+
+<section class="contact-section">
+
+  <div class="form-intro">
+
+        <span class="eyebrow">
+          Jouw cadeau begint hier.
+        </span>
+
+    <h2>
+      Vraag jouw cadeaubon aan.
+    </h2>
+
+    <p>
+      Een cadeaubon aanvragen is heel eenvoudig. Laat weten welk bedrag je in gedachten hebt en we stemmen samen de rest af.
+    </p>
+
+    <div class="help-list">
+
+      <div>
+        <span>1</span>
+        <div class="header">Bepaal het bedrag</div>
+      </div>
+      <div>Een klein gebaar of juist een groter cadeau? Elk bedrag is mogelijk.</div>
+
+      <div>
+        <span>2</span>
+        <div class="header">Doe je aanvraag</div>
+      </div>
+      <div>Stuur je aanvraag via e-mail of WhatsApp. We nemen contact met je op.</div>
+
+      <div>
+        <span>3</span>
+        <div class="header">Geef het cadeau</div>
+      </div>
+      <div>Je haalt de cadeaubon op en kunt iemand anders er blij mee maken.</div>
+
+    </div>
+
+  </div>
+
+<div>
+  <p>Vul je gegevens en het gewenste bedrag in. Kies daarna of je de aanvraag via e-mail of WhatsApp wilt versturen. We spreken vervolgens samen af wanneer je de bon kunt ophalen.</p>
+  <div class="form-card">
+
+    <form>
+
+      <div class="form-row">
+
+        <div class="form-field">
+
+          <label for="name">
+            Naam
+          </label>
+
+          <input
+              id="name"
+              name="name"
+              type="text"
+              [(ngModel)]="name"
+              placeholder="Je naam"
+          >
+
+        </div>
+
+
+        <div class="form-field">
+
+          <label for="email">
+            Email
+          </label>
+
+          <input
+              id="email"
+              name="email"
+              type="email"
+              [(ngModel)]="email"
+              placeholder="jij@voorbeeld.nl"
+          >
+
+        </div>
+
+      </div>
+
+
+      <div class="form-field">
+
+        <label for="amount">
+          Bedrag
+        </label>
+
+        <input
+            id="amount"
+            name="amount"
+            type="number"
+            [(ngModel)]="amount"
+            placeholder="Bijvoorbeeld 25 of 50"
+        >
+
+      </div>
+
+
+      <div class="form-field">
+
+        <label for="message">
+          Je bericht
+        </label>
+
+        <textarea
+            id="message"
+            name="message"
+            [(ngModel)]="message"
+            rows="6"
+            placeholder="Waar kunnen we je mee helpen?"
+        ></textarea>
+
+      </div>
+
+
+      <div class="form-actions">
+
+        <button
+            type="button"
+            class="button button-green"
+            [disabled]="!message"
+            (click)="sendWhatsApp()"
+        >
+          💬 Via WhatsApp
+          <span>→</span>
+        </button>
+
+        <button
+            type="button"
+            class="button button-outline"
+            [disabled]="!message || !email"
+            (click)="sendEmail()"
+        >
+          ✉️ Via e-mail
+          <span>→</span>
+        </button>
+
+      </div>
+
+      <p class="form-note">
+        Je bericht wordt niet automatisch opgeslagen.
+        Je kiest zelf of je het via WhatsApp of e-mail verstuurt.
+      </p>
+
+    </form>
+
+  </div>
+</div>
+
+</section>
+
+<app-footer></app-footer>

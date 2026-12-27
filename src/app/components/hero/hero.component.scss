@@ -24,12 +24,10 @@
   }
   .hero {
     background: linear-gradient(135deg, rgba($bg-white, 1.0) 0%, rgba($bg-white, 1.0) 40%, rgba($bg-white, 0.0) 60%),
-    url('src/assets/img/VRB - Hogwarts castle.png') center/cover;
-    background-attachment: fixed;
+    url('src/assets/img/LEGO-Kadobon-hero.png') right bottom;
     color: $bg-white;
     padding: $spacing-3xl $spacing-xl;
     display: flex;
-    align-items: center;
     gap: $spacing-3xl;
     min-height: 500px;
     margin-bottom: $spacing-3xl;
@@ -93,6 +91,8 @@
         }
       }
 
+
+
       .hero-reviews {
         display: flex;
         align-items: center;
@@ -133,9 +133,21 @@
 
     .hero-image {
       flex: 1;
-      @include flex-center;
       z-index: 1;
 
+      .secondary-actions {
+
+        h1 {
+          color: $primary-green;
+          -webkit-text-stroke: 3px $secondary-dark;
+        }
+      }
+
+      .btn-primary {
+        @include button-primary;
+        font-size: $font-size-base;
+        padding: $spacing-sm $spacing-xl;
+      }
       img {
         max-width: 100%;
         height: auto;

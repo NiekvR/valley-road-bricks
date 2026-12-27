@@ -1,0 +1,27 @@
+
+<div class="revenue-card">
+
+  <div class="revenue-header">
+    <div>
+      <h3>Omzet per maand</h3>
+      <p>Inkomsten uit verhuur in {{ currentYear }}</p>
+    </div>
+
+    <div class="revenue-total">
+      <span>Totale omzet</span>
+      <strong>
+        {{ totalRevenue | currency:'EUR':'symbol':'1.2-2':'nl-NL' }}
+      </strong>
+    </div>
+  </div>
+
+  <div #chartContainer class="chart-container">
+    <canvas
+        baseChart
+        [type]="'bar'"
+        [data]="chartData"
+        [options]="chartOptions">
+    </canvas>
+  </div>
+
+</div>

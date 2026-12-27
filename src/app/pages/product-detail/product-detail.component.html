@@ -12,6 +12,10 @@
           <span>{{product.legoId}}</span>
           <p class="text-bold">{{product.name}}</p>
           <span class="text-primary text-bold">€{{product.price}},-</span>
+          <span>Afbreekkosten: €{{ product.bigSet ? product.price * 2 : product.price}},-</span>
+          @if (product.bigSet) {
+            <span class="text-warning">* gezien de grote van deze set zijn de afbreekkosten duurder</span>
+          }
           <span><fa-icon [icon]="faHashtag"></fa-icon> {{product.pieces}} stenen</span>
         </div>
 

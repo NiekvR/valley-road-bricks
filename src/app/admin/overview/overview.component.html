@@ -4,56 +4,63 @@
 
   <header class="page-header">
 
-    <div>
+    <section class="left-header">
+      <section class="navigation">
+        <div>
 
-      <div class="breadcrumb">
-        Beheer <span>/</span> Verhuur
-      </div>
+          <div class="breadcrumb">
+            Beheer <span>/</span> Verhuur
+          </div>
 
-      <h1>LEGO sets</h1>
+          <h1>LEGO sets</h1>
 
-      <p>
-        Bekijk je collectie en beheer welke sets verhuurd zijn.
-      </p>
+          <p>
+            Bekijk je collectie en beheer welke sets verhuurd zijn.
+          </p>
 
-    </div>
+        </div>
 
-    <button
-        type="button"
-        class="btn btn-primary"
-        [routerLink]="['../','rentals']"
-    >
-      Verhuur periodes
-    </button>
-    <button
-        type="button"
-        class="btn btn-primary"
-        [routerLink]="['../','news', 'new']"
-    >
-      Nieuwsartikel maken
-    </button>
-    <button
-        type="button"
-        class="btn btn-primary"
-        [routerLink]="['../','new-form']"
-    >
-      Nieuwe set aanmaken
-    </button>
+        <button
+            type="button"
+            class="btn btn-primary"
+            [routerLink]="['../','rentals']"
+        >
+          Verhuur periodes
+        </button>
+        <button
+            type="button"
+            class="btn btn-primary"
+            [routerLink]="['../','news', 'new']"
+        >
+          Nieuwsartikel maken
+        </button>
+        <button
+            type="button"
+            class="btn btn-primary"
+            [routerLink]="['../','new-form']"
+        >
+          Nieuwe set aanmaken
+        </button>
+      </section>
+    </section>
+
+    <section class="right-header">
+      <app-revenue-chart
+          [rentals]="rentals">
+      </app-revenue-chart>
+    </section>
 
   </header>
 
 
   <main class="content">
-
-    <!-- Statistics -->
-
     <section class="statistics">
 
       <div class="stat-card">
 
-        <span class="stat-label">
-          Totaal aantal sets
-        </span>
+          <span class="stat-label">
+            Totaal aantal sets
+          </span>
 
         <strong>
           {{ products.length }}
@@ -64,14 +71,14 @@
 
       <div class="stat-card">
 
-        <span class="stat-label">
-          Beschikbaar
-        </span>
+          <span class="stat-label">
+            Beschikbaar
+          </span>
 
         <strong class="green">
           {{
             products.length -
-            rentals.filter(rental => rental.status === 'active').length
+            activeRentals.length
           }}
         </strong>
 
@@ -80,15 +87,13 @@
 
       <div class="stat-card">
 
-        <span class="stat-label">
-          Verhuurd
-        </span>
+          <span class="stat-label">
+            Verhuurd
+          </span>
 
         <strong class="orange">
           {{
-            rentals.filter(
-              r => r.status === 'active'
-              ).length
+            activeRentals.length
           }}
         </strong>
 
@@ -97,9 +102,9 @@
 
       <div class="stat-card">
 
-        <span class="stat-label">
-          Uitgelicht
-        </span>
+          <span class="stat-label">
+            Uitgelicht
+          </span>
 
         <strong>
           {{
@@ -112,8 +117,6 @@
       </div>
 
     </section>
-
-
     <!-- Table card -->
 
     <section class="card">

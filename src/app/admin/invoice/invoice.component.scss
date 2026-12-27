@@ -496,3 +496,82 @@
 .info-icon {
   margin: auto;
 }
+
+.toggle-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  transition: border-color 0.15s ease;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.toggle-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  strong {
+    font-size: 15px;
+  }
+
+  span {
+    font-size: 13px;
+    color: #7b8790;
+  }
+}
+
+.toggle {
+  position: relative;
+
+  flex: 0 0 auto;
+
+  width: 46px;
+  height: 26px;
+
+  background: #d5dcd5;
+  border-radius: 50px;
+
+  transition: background 0.2s ease;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+    background: white;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.2s ease;
+  }
+}
+
+.toggle-card input:checked + .toggle {
+  background: #5c8f43;
+
+  &::after {
+    transform: translateX(20px);
+  }
+}

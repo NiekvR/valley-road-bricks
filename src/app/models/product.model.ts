@@ -15,6 +15,7 @@ export interface Product {
   starred?: boolean;
   nearlyInStock?: boolean;
   hasNoMiniFigs?: boolean;
+  bigSet?: boolean;
   link?: string;
   description?: string;
   localId?: number;

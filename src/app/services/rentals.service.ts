@@ -22,16 +22,9 @@ export class RentalsService {
 
     getActiveRentals(): Observable<Rental[]> {
 
-        const rentalsRef = collection(
-            this.firestore,
-            'rentals'
-        );
-
-        const today = new Date();
-
         const rentalsQuery = query(
-            rentalsRef,
-            where('endDate', '>=', today.toISOString().split('T')[0])
+            this.rentalsCollection,
+            where('endDate', '>=', new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0])
         );
 
         return collectionData(

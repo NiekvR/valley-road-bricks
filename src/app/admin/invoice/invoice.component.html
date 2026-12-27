@@ -20,6 +20,23 @@
       📄 Opslaan als PDF
     </button>
 
+    <label class="toggle-card">
+
+      <div class="toggle-content">
+
+        <strong>Toon borg</strong>
+
+      </div>
+
+      <input
+          type="checkbox"
+          [(ngModel)]="showDeposit"
+      />
+
+      <span class="toggle"></span>
+
+    </label>
+
   </div>
 
 
@@ -265,43 +282,45 @@
 
         </div>
 
+        @if (showDeposit) {
+          <div class="deposit-row">
 
-        <div class="deposit-row">
+            <span>
+              Borg
+            </span>
 
-          <span>
-            Borg
-          </span>
+            <strong>
+              {{ formatPrice(invoice.deposit) }}
+            </strong>
 
-          <strong>
-            {{ formatPrice(invoice.deposit) }}
-          </strong>
-
-        </div>
-
-      </section>
-
-
-      <!-- EXTRA INFO -->
-      <section class="invoice-note">
-
-        <fa-icon [icon]="faCircleInfo" [size]="'xl'" class="info-icon"></fa-icon>
-
-        <div>
-
-          <strong>
-            Goed om te weten
-          </strong>
-
-          <p>
-            De borg wordt na het retourneren van de set
-            en controle van de onderdelen terugbetaald,
-            mits er geen ongebruikelijke ontbrekende of
-            beschadigde onderdelen zijn.
-          </p>
-
-        </div>
+          </div>
+        }
 
       </section>
+
+      @if (showDeposit) {
+        <!-- EXTRA INFO -->
+        <section class="invoice-note">
+
+          <fa-icon [icon]="faCircleInfo" [size]="'xl'" class="info-icon"></fa-icon>
+
+          <div>
+
+            <strong>
+              Goed om te weten
+            </strong>
+
+            <p>
+              De borg wordt na het retourneren van de set
+              en controle van de onderdelen terugbetaald,
+              mits er geen ongebruikelijke ontbrekende of
+              beschadigde onderdelen zijn.
+            </p>
+
+          </div>
+
+        </section>
+      }
 
 
       <!-- FOOTER -->

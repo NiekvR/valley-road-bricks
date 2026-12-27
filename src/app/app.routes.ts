@@ -16,6 +16,7 @@ import {NewsComponent} from "./pages/news/news.component";
 import {LegoControlEditorComponent} from "./pages/lego-control-editor/lego-control-editor.component";
 import {RentalsComponent} from "./admin/rentals/rentals.component";
 import {InvoiceComponent} from "./admin/invoice/invoice.component";
+import {GiftVoucherComponent} from "./pages/gift-voucher/gift-voucher.component";
 
 export const routes: Routes = [
     {
@@ -62,6 +63,10 @@ export const routes: Routes = [
     {
         path: 'nieuws',
         component: NewsComponent
+    },
+    {
+        path: 'kadobon',
+        component: GiftVoucherComponent
     },
     {
         path: 'nieuws/:id',

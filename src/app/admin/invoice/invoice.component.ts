@@ -14,6 +14,7 @@ import {faCircleCheck} from "@fortawesome/free-regular-svg-icons";
 import {faCircleInfo} from "@fortawesome/free-solid-svg-icons";
 import firebase from "firebase/compat/app";
 import Timestamp = firebase.firestore.Timestamp;
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 
 
 @Component({
@@ -21,12 +22,15 @@ import Timestamp = firebase.firestore.Timestamp;
     standalone: true,
     imports: [
         CommonModule,
-        FaIconComponent
+        FaIconComponent,
+        ReactiveFormsModule,
+        FormsModule
     ],
     templateUrl: './invoice.component.html',
     styleUrl: './invoice.component.scss'
 })
 export class InvoiceComponent implements OnInit {
+    public showDeposit = true;
 
     private invoiceService = inject(InvoiceService);
     private route = inject(ActivatedRoute);

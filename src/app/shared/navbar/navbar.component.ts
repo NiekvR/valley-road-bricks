@@ -19,7 +19,7 @@ export class NavbarComponent {
     readonly links = [
         { label: 'Home', link: '/' },
         { label: 'Sets', link: '/onze-sets' },
-        // { label: 'Nieuwe sets', link: '/new' },
+        { label: 'Kadobon', link: '/kadobon' },
         { label: 'Hoe werkt huren?', link: '/hoe-het-werkt' },
         { label: 'Over ons', link: '/over-ons' },
         { label: 'Nieuws', link: '/nieuws' },
